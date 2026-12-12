@@ -1,0 +1,37 @@
+# Build & Maven
+target/
+*.jar
+*.war
+*.ear
+*.class
+.mvn/wrapper/maven-wrapper.jar
+
+# Secrets & Environment
+.env
+.env.local
+application-local.yml
+application-local.properties
+*.key
+*.pem
+*.p12
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Runtime & Packaging
+dist/
+build-package/
+logs/
+data/
+uploads/
+*.log
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store

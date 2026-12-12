@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            prefWidth="1366" prefHeight="820" styleClass="content-bg">
+    <top>
+        <HBox fx:id="topBar" alignment="CENTER_LEFT" spacing="14" styleClass="lume-topbar">
+            <Button fx:id="toggleSidebarBtn" text="☰" styleClass="btn-outline"
+                    style="-fx-text-fill: #F5F0E6; -fx-border-color: #C5A46D;"/>
+            <ImageView fx:id="topLogo" fitWidth="34" fitHeight="34" preserveRatio="true"/>
+            <VBox spacing="0">
+                <Label text="LUMÉ RESTAURANT"
+                       style="-fx-font-family: 'Playfair Display', Georgia, serif; -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #C5A46D;"/>
+                <Label fx:id="roleSubtitleLabel" text="A Taste of Elegance"
+                       style="-fx-text-fill: #E6DFD3; -fx-font-size: 11px;"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <HBox fx:id="presentationSwitchBar" spacing="6" alignment="CENTER_RIGHT"/>
+            <Button fx:id="themeBtn" text="🌙" styleClass="btn-outline"
+                    style="-fx-text-fill: #F5F0E6; -fx-border-color: #C5A46D;"/>
+            <Button fx:id="notifBtn" text="🔔 Bildirimler" styleClass="btn-outline"
+                    style="-fx-text-fill: #F5F0E6; -fx-border-color: #C5A46D;"/>
+            <Label fx:id="userBadgeLabel" text="Kullanıcı" styleClass="badge-gold"/>
+            <Button fx:id="switchAccountBtn" text="Hesap Değiştir" styleClass="btn-outline"
+                    style="-fx-text-fill: #F5F0E6; -fx-border-color: #C5A46D;"/>
+            <Button fx:id="logoutBtn" text="Çıkış" styleClass="btn-danger"/>
+        </HBox>
+    </top>
+
+    <left>
+        <ScrollPane fx:id="sidebarScroll" fitToWidth="true" prefWidth="236" hbarPolicy="NEVER"
+                    style="-fx-background-color: -lume-sidebar-bg; -fx-background: -lume-sidebar-bg;">
+            <VBox fx:id="sidebarBox" spacing="5" styleClass="lume-sidebar">
+                <padding><Insets top="14" right="10" bottom="18" left="10"/></padding>
+            </VBox>
+        </ScrollPane>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentHost" styleClass="content-bg"/>
+    </center>
+</BorderPane>

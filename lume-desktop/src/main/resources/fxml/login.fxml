@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.lume.desktop.controller.LoginController"
+            prefWidth="1180" prefHeight="740" styleClass="content-bg">
+    <left>
+        <StackPane prefWidth="540" style="-fx-background-color: #232323;">
+            <ImageView fx:id="heroPhoto" fitWidth="540" fitHeight="740" preserveRatio="false"/>
+            <VBox alignment="BOTTOM_LEFT" spacing="10"
+                  style="-fx-background-color: linear-gradient(to top, rgba(20,24,22,0.92), rgba(20,24,22,0.22));">
+                <padding><Insets top="36" right="36" bottom="42" left="36"/></padding>
+                <ImageView fx:id="logoSmall" fitWidth="84" fitHeight="84" preserveRatio="true"/>
+                <Label text="LUMÉ RESTAURANT"
+                       style="-fx-font-family: 'Playfair Display', Georgia, serif; -fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #C5A46D;"/>
+                <Label text="A Taste of Elegance"
+                       style="-fx-font-family: Georgia, serif; -fx-font-style: italic; -fx-font-size: 18px; -fx-text-fill: #F5F0E6;"/>
+                <Label text="Salon • Bahçe • Teras • Mutfak KDS • Lumé Privilege • Canlı Sipariş Takibi"
+                       wrapText="true" style="-fx-text-fill: #DCD4C6; -fx-font-size: 13px;"/>
+            </VBox>
+        </StackPane>
+    </left>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+            <VBox alignment="CENTER" spacing="16">
+                <padding><Insets top="28" right="48" bottom="28" left="48"/></padding>
+
+                <HBox alignment="CENTER_RIGHT" spacing="10" maxWidth="460">
+                    <Button fx:id="themeToggleBtn" text="🌙 Koyu Tema" onAction="#onToggleTheme" styleClass="btn-outline"/>
+                    <Button fx:id="presentationBtn" text="🎓 Sunum Modu (4 Pencere)" onAction="#onLaunchPresentationMode" styleClass="btn-gold"/>
+                </HBox>
+
+                <TabPane fx:id="authTabs" maxWidth="460" tabClosingPolicy="UNAVAILABLE">
+                    <Tab text="Giriş Yap">
+                        <VBox spacing="13" styleClass="lume-card">
+                            <padding><Insets top="24" right="26" bottom="24" left="26"/></padding>
+                            <Label text="Hoş Geldiniz" styleClass="section-title"/>
+                            <Label text="Rolünüze özel panele otomatik yönlendirilirsiniz." styleClass="subtitle-text"/>
+
+                            <Label text="Kullanıcı Adı veya E-posta"/>
+                            <TextField fx:id="loginUserField" promptText="örn. musteri1, garson1, mutfak1, admin"/>
+
+                            <Label text="Şifre"/>
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <StackPane HBox.hgrow="ALWAYS">
+                                    <PasswordField fx:id="loginPassField" promptText="Şifrenizi giriniz"/>
+                                    <TextField fx:id="loginPassVisibleField" promptText="Şifrenizi giriniz" visible="false" managed="false"/>
+                                </StackPane>
+                                <ToggleButton fx:id="showPassToggle" text="👁" onAction="#onTogglePasswordVisibility" styleClass="btn-outline"/>
+                            </HBox>
+
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <CheckBox fx:id="rememberMeCheck" text="Beni hatırla"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Hyperlink text="Şifremi unuttum" onAction="#onForgotPassword" style="-fx-text-fill: #C5A46D;"/>
+                            </HBox>
+
+                            <Label fx:id="loginErrorLabel" wrapText="true" style="-fx-text-fill: #C62828; -fx-font-weight: bold;" visible="false" managed="false"/>
+
+                            <Button fx:id="loginBtn" text="Giriş Yap" onAction="#onLogin" maxWidth="Infinity" styleClass="btn-emerald, btn-large-touch"/>
+
+                            <VBox fx:id="demoQuickBox" spacing="8" visible="false" managed="false"
+                                  style="-fx-background-color: rgba(197,164,109,0.12); -fx-background-radius: 10; -fx-padding: 12;">
+                                <Label text="✦ Demo Profili Hızlı Giriş (Gerçek JWT + BCrypt)" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                                <HBox spacing="8">
+                                    <Button text="Yönetici" onAction="#quickAdmin" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="btn-outline"/>
+                                    <Button text="Garson" onAction="#quickWaiter" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="btn-outline"/>
+                                    <Button text="Mutfak" onAction="#quickKitchen" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="btn-outline"/>
+                                    <Button text="Müşteri" onAction="#quickCustomer" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="btn-gold"/>
+                                </HBox>
+                            </VBox>
+                        </VBox>
+                    </Tab>
+
+                    <Tab text="Müşteri Kayıt Ol">
+                        <VBox spacing="10" styleClass="lume-card">
+                            <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+                            <Label text="Lumé Ailesine Katılın" styleClass="section-title"/>
+                            <Label text="Kayıt olduğunuzda Lumé Privilege üyeliğiniz otomatik açılır." styleClass="subtitle-text"/>
+
+                            <HBox spacing="10">
+                                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                    <Label text="Ad"/>
+                                    <TextField fx:id="regFirstName" promptText="Adınız"/>
+                                </VBox>
+                                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                    <Label text="Soyad"/>
+                                    <TextField fx:id="regLastName" promptText="Soyadınız"/>
+                                </VBox>
+                            </HBox>
+                            <Label text="E-posta"/>
+                            <TextField fx:id="regEmail" promptText="ornek@eposta.com"/>
+                            <Label text="Telefon Numarası"/>
+                            <TextField fx:id="regPhone" promptText="+90 5XX XXX XX XX"/>
+                            <Label text="Kullanıcı Adı"/>
+                            <TextField fx:id="regUsername" promptText="En az 3 karakter"/>
+                            <HBox spacing="10">
+                                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                    <Label text="Şifre"/>
+                                    <PasswordField fx:id="regPassword" promptText="En az 6 karakter"/>
+                                </VBox>
+                                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                    <Label text="Şifre Tekrarı"/>
+                                    <PasswordField fx:id="regConfirmPassword" promptText="Tekrar giriniz"/>
+                                </VBox>
+                            </HBox>
+                            <Label fx:id="regErrorLabel" wrapText="true" style="-fx-text-fill: #C62828; -fx-font-weight: bold;" visible="false" managed="false"/>
+                            <Button fx:id="registerBtn" text="Kayıt Ol ve Giriş Yap" onAction="#onRegister" maxWidth="Infinity" styleClass="btn-gold, btn-large-touch"/>
+                        </VBox>
+                    </Tab>
+                </TabPane>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

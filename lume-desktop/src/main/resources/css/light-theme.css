@@ -1,0 +1,26 @@
+/* LUMÉ RESTAURANT – AÇIK TEMA (Krem, Altın, Zümrüt, Beyaz) */
+.root {
+    -lume-bg: #F5F0E6;
+    -lume-surface: #FFFFFF;
+    -lume-surface-alt: #FAF7F1;
+    -lume-border: #E2D9C8;
+    -lume-gold: #C5A46D;
+    -lume-emerald: #34483D;
+    -lume-emerald-accent: #34483D;
+    -lume-sidebar-bg: #232323;
+    -lume-sidebar-text: #F5F0E6;
+    -lume-text-primary: #232323;
+    -lume-text-secondary: #5C5B57;
+    -lume-text-muted: #8E8A80;
+    -lume-input-bg: #FFFFFF;
+    -lume-skeleton: #E7DFD1;
+    -fx-background-color: -lume-bg;
+}
+
+.content-bg {
+    -fx-background-color: -lume-bg;
+}
+
+.label {
+    -fx-text-fill: -lume-text-primary;
+}

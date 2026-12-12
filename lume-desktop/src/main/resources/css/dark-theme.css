@@ -1,0 +1,26 @@
+/* LUMÉ RESTAURANT – KOYU TEMA (Antrasit, Koyu Zümrüt, Altın, Krem) */
+.root {
+    -lume-bg: #171918;
+    -lume-surface: #222624;
+    -lume-surface-alt: #2A2F2C;
+    -lume-border: #3B423E;
+    -lume-gold: #C5A46D;
+    -lume-emerald: #1F2D25;
+    -lume-emerald-accent: #D7B882;
+    -lume-sidebar-bg: #121413;
+    -lume-sidebar-text: #F5F0E6;
+    -lume-text-primary: #F5F0E6;
+    -lume-text-secondary: #C5BFB3;
+    -lume-text-muted: #8E8A80;
+    -lume-input-bg: #1B1F1D;
+    -lume-skeleton: #313734;
+    -fx-background-color: -lume-bg;
+}
+
+.content-bg {
+    -fx-background-color: -lume-bg;
+}
+
+.label {
+    -fx-text-fill: -lume-text-primary;
+}
