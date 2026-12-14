@@ -1,4 +1,4 @@
-# LUMÉ RESTAURANT – Profesyonel Masaüstü Restoran Otomasyonu
+# LUMÉ RESTAURANT – Masaüstü Restoran Otomasyonu
 
 > *A Taste of Elegance*  
 > Java 21, JavaFX 21, Spring Boot 3.4 ve MySQL 8.4 (veya gömülü taşınabilir veritabanı) ile geliştirilen profesyonel **Windows, macOS (Apple Silicon & Intel) ve Linux** uyumlu masaüstü restoran otomasyon uygulaması.
